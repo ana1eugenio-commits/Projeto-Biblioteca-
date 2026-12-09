@@ -1,5 +1,5 @@
 
-# Etapa 1: Compilar o projeto
+# Stage 1: Build
 FROM maven:3.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
@@ -9,11 +9,11 @@ COPY src ./src
 
 RUN mvn clean package -DskipTests
 
-# Etapa 2: Servidor GlassFish
+# Stage 2: GlassFish 7.1.1
 FROM eclipse-temurin:21-jdk
 
-# Instalar GlassFish
-RUN apt-get update && apt-get install -y wget unzip
+RUN apt-get update && apt-get install -y wget unzip \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt
 
@@ -23,6 +23,12 @@ RUN wget https://github.com/eclipse-ee4j/glassfish/releases/download/7.1.1/glass
 
 ENV GLASSFISH_HOME=/opt/glassfish7/glassfish
 
-EXPOSE 8080
+# Deploy the application
+COPY --from=build /app/target/*.war \
+    /opt/glassfish7/glassfish/domains/domain1/autodeploy/biblioteca.war
 
-CMD ["/opt/glassfish7/glassfish/bin/asadmin", "start-domain", "--verbose", "domain1"]
+# Render's default HTTP port
+EXPOSE 10000
+
+# Configure GlassFish using Render's assigned port
+CMD ["sh", "-c", "PORT=${PORT:-10000}; DOMAIN_XML=$GLASSFISH_HOME/domains/domain1/config/domain.xml; sed -i \"s/port=\\\"8080\\\"/port=\\\"$PORT\\\"/\" \"$DOMAIN_XML\"; exec $GLASSFISH_HOME/bin/asadmin start-domain --verbose domain1"]
