@@ -1,0 +1,246 @@
+:root {
+    --rosa-fundo: #FFF0F5;
+    --verde-principal: #2E7D32;
+    --verde-claro: #E8F5E9;
+    --rosa-destaque: #FFC0CB;
+    --borda-suave: #E0D0D5;
+    --transicao: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fcf8f9;
+    color: #333;
+}
+
+/* ==========================================================================
+   MENU (NAVBAR)
+   ========================================================================== */
+.navbar-custom {
+    background-color: var(--rosa-fundo);
+    border-bottom: 3px solid var(--rosa-destaque);
+    padding: 0.5rem 1.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-custom .navbar-brand {
+    font-weight: bold;
+    color: #ffffff;
+    background-color: var(--verde-principal);
+    border-radius: 20px;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    transition: var(--transicao);
+}
+
+.navbar-custom .navbar-brand:hover {
+    background-color: #1b5e20;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.navbar-custom .navbar-toggler {
+    border: 1px solid var(--rosa-destaque);
+}
+
+.navbar-custom .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 192, 203, 0.5);
+}
+
+.navbar-custom .navbar-nav {
+    align-items: center;
+}
+
+.navbar-custom .nav-link {
+    display: inline-block;
+    color: var(--verde-principal) !important;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 0.6rem 0.9rem !important;
+    margin: 2px;
+    border-radius: 6px;
+    transition: var(--transicao);
+}
+
+.navbar-custom .nav-link:hover {
+    color: #1b5e20 !important;
+    background-color: var(--verde-claro);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transform: translateY(-1px);
+}
+
+.navbar-custom .nav-link.active {
+    color: #ffffff !important;
+    background-color: var(--verde-principal);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   FORMULÁRIOS E LAYOUT DA PÁGINA DE CADASTRO
+   ========================================================================== */
+.container-cadastro {
+    margin-top: 1.5rem;
+}
+
+.titulo-pagina {
+    margin-bottom: 1.5rem;
+    color: var(--verde-principal);
+    font-weight: bold;
+}
+
+.card-formulario {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.label-negrito {
+    font-weight: bold;
+}
+
+.input-custom:focus {
+    border-color: var(--verde-principal);
+    box-shadow: 0 0 0 0.25rem rgba(46, 125, 50, 0.25);
+}
+
+.bloco-botoes {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-salvar {
+    background-color: var(--verde-principal);
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: var(--transicao);
+}
+
+.btn-salvar:hover {
+    background-color: #1b5e20;
+}
+
+.btn-cancelar {
+    background-color: #6c757d;
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: var(--transicao);
+}
+
+.btn-cancelar:hover {
+    background-color: #5a6268;
+    color: #ffffff;
+}
+
+.alerta-mensagem {
+    background-color: #e2f0d9;
+    color: #385723;
+    border: 1px solid #c5e0b4;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   TABELAS DE LISTAGEM DO CRUD
+   ========================================================================== */
+.tabela-container {
+    margin-top: 1.5rem;
+}
+
+.form-tabela {
+    margin: 0;
+}
+
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: #212529;
+    vertical-align: middle;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.table thead th {
+    background-color: var(--verde-principal) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 12px 16px;
+    border: none;
+}
+
+.table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.table tbody tr:nth-of-type(odd) {
+    background-color: rgba(255, 240, 245, 0.5);
+}
+
+.table tbody tr:hover {
+    background-color: var(--verde-claro) !important;
+    transition: background-color 0.2s ease;
+}
+
+.btn-alterar {
+    background-color: var(--rosa-destaque);
+    color: #5a2a3a;
+    border: none;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: var(--transicao);
+}
+
+.btn-alterar:hover {
+    background-color: #ff99aa;
+    color: #ffffff;
+}
+
+.btn-excluir {
+    background-color: #ffdde1;
+    color: #c62828;
+    border: none;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: var(--transicao);
+}
+
+.btn-excluir:hover {
+    background-color: #c62828;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 992px) {
+    .navbar-custom .navbar-nav { align-items: stretch; padding-top: 0.5rem; }
+    .navbar-custom .nav-link { text-align: center; margin: 3px 0; border-bottom: 1px solid var(--borda-suave); }
+    .navbar-custom .nav-link.active { border-bottom: 1px solid var(--borda-suave); }
+}
