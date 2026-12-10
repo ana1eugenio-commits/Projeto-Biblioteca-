@@ -30,15 +30,12 @@ COPY --from=build /app/target/*.war \
 # Porta do Render
 EXPOSE 10000
 
-# Configuração e inicialização
-
-# Render port configuration
-EXPOSE 10000
-
 CMD ["sh", "-c", "\
 PORT=${PORT:-10000}; \
 DOMAIN_XML=$GLASSFISH_HOME/domains/domain1/config/domain.xml; \
-sed -i '/name=\"HTTP_LISTENER_PORT\"/s/value=\"[^\"]*\"/value=\"'\"$PORT\"'\"/' \"$DOMAIN_XML\"; \
+echo '=== RENDER PORT ==='; \
+echo $PORT; \
 echo '=== HTTP LISTENER CONFIGURATION ==='; \
-grep 'HTTP_LISTENER_PORT' \"$DOMAIN_XML\"; \
+grep -n -C 2 'HTTP_LISTENER_PORT\\|http-listener-1' \"$DOMAIN_XML\"; \
+echo '=== STARTING GLASSFISH ==='; \
 exec $GLASSFISH_HOME/bin/asadmin start-domain --verbose domain1"]
