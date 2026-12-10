@@ -31,4 +31,14 @@ COPY --from=build /app/target/*.war \
 EXPOSE 10000
 
 # Configuração e inicialização
-CMD ["sh", "-c", "PORT=${PORT:-10000}; DOMAIN_XML=$GLASSFISH_HOME/domains/domain1/config/domain.xml; sed -i \"s/port=\\\"8080\\\"/port=\\\"$PORT\\\"/\" \"$DOMAIN_XML\"; exec $GLASSFISH_HOME/bin/asadmin start-domain --verbose domain1"]
+
+# Render port configuration
+EXPOSE 10000
+
+CMD ["sh", "-c", "\
+PORT=${PORT:-10000}; \
+DOMAIN_XML=$GLASSFISH_HOME/domains/domain1/config/domain.xml; \
+sed -i '/name=\"HTTP_LISTENER_PORT\"/s/value=\"[^\"]*\"/value=\"'\"$PORT\"'\"/' \"$DOMAIN_XML\"; \
+echo '=== HTTP LISTENER CONFIGURATION ==='; \
+grep 'HTTP_LISTENER_PORT' \"$DOMAIN_XML\"; \
+exec $GLASSFISH_HOME/bin/asadmin start-domain --verbose domain1"]
